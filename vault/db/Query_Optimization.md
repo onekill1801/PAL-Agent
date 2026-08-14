@@ -36,3 +36,19 @@ LIMIT 20;
 ```
 
 Cái giá phải trả: keyset **mất khả năng nhảy trang bất kỳ** (không còn nút "trang 137" hay "trang cuối"), chỉ còn tiến/lùi tuần tự. Nên chốt theo ngữ cảnh: danh sách cuộn vô hạn dùng keyset; bảng quản trị cần nhảy trang thì giữ `OFFSET` nhưng chặn độ sâu (ví dụ tối đa trang 100). Keyset ăn khớp với đòn bẩy index ở trên vì nó biến truy vấn thành một [[Database_Index]] range-scan sạch.
+
+Một cạm bẫy khác không liên quan tới phân trang: dồn một **bộ lọc tuỳ chọn** vào một điều kiện `OR` trên các cột khác nhau — kiểu `WHERE (:p IS NULL OR created_at >= :p)` để "rỗng thì trả hết, có thì lọc". Khi lập kế hoạch, planner phải sinh một kế hoạch **đúng cho mọi giá trị tham số**, nên nó bị **cấm giả định** `:p` khác NULL; cả điều kiện `OR` phải giữ nguyên, mà nhánh `:p IS NULL` không đụng tới cột nào nên index **hết cửa để nhảy** (seek). Index vẫn có thể xuất hiện trong plan nhưng tụt từ vai trò **tìm kiếm** xuống chỉ còn **sắp xếp**: engine lôi *từng dòng* lên rồi mới hỏi từng dòng có khớp không — đó là lý do một điều kiện `OR` khiến nó đọc thừa hàng loạt (trong một phép đo trên PostgreSQL, `Rows Removed by Filter` ghi **525.600** — đúng bằng số phút một năm — tức đi bộ qua nguyên năm dữ liệu chỉ để trả về 10 dòng).
+
+Muốn soi thì đọc plan: kế hoạch tốt ghi điều kiện ngay ở dòng **Index Cond**; kế hoạch xấu đẩy nó xuống **Filter** kèm dòng `Rows Removed by Filter` lớn ([[Seq_vs_Index_Scan]], [[Query_Planner]]). Cách sửa là **tách mỗi nhánh thành một truy vấn riêng để mỗi nhánh dùng đúng index của nó**, rồi ghép bằng `UNION ALL` (hoặc đơn giản là chọn câu lệnh phù hợp theo tham số ở tầng ứng dụng), thay vì một câu `OR` "gộp cho gọn".
+
+```sql
+-- Chậm: OR làm index tụt xuống Filter
+SELECT * FROM orders
+WHERE (:p IS NULL OR created_at >= :p);
+
+-- Nhanh: mỗi nhánh dùng index riêng (chọn 1 nhánh, hoặc UNION ALL khi cần)
+SELECT * FROM orders WHERE created_at >= :p;   -- có tham số → index seek
+SELECT * FROM orders;                          -- rỗng → trả hết
+```
+
+Điểm cốt lõi: gốc rễ **KHÔNG** nằm ở prepared statement — thử lại bằng giá trị cứng, không tham số nào, vẫn chậm y hệt vì bản thân điều kiện `OR` **không cho planner nhìn thấy giá trị lúc lập kế hoạch**. Đây là đánh đổi giữa "một câu cho gọn" và "chịu khó tách nhánh để giữ index seek" ([[Database_Index]]).

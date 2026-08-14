@@ -35,12 +35,13 @@ transactions & isolation levels.
 
 **Kiểu dữ liệu & mô hình hoá:**
 - [[SQL_Data_Types]] → [[Money_Storage]] · [[Integer_Overflow]] · [[Time_Storage_UTC]]
-- Khoá & vòng đời: [[UUID_Vs_Autoincrement]] · [[Soft_Delete]]
+- Khoá & vòng đời: [[UUID_Vs_Autoincrement]] · [[ID_Generation_Strategies]] · [[Soft_Delete]]
 
 **Index & tối ưu truy vấn:**
 - [[Database_Index]] → [[Seq_vs_Index_Scan]] → [[Query_Planner]] → [[Query_Optimization]]
 - Chọn đúng loại index: [[Specialized_Indexes]] (GIN/GiST/vector khi B-Tree gãy)
 - Chống chậm ứng dụng: [[N_Plus_1_Query]]
+- Bảo trì & bloat: [[Index_Bloat]]
 - Nền giải thuật: [[BTree_Index]] · [[Hash_Table]]
 
 **Giao dịch & đồng thời:**
@@ -48,6 +49,7 @@ transactions & isolation levels.
 - [[DB_Race_Condition]] · [[Lost_Update]] · [[Optimistic_Locking]] ·
   [[Pessimistic_Locking]] → [[Lock_Contention]] → [[Deadlock]]
 - Bền vững: [[Write_Ahead_Log]]
+- Vận hành Postgres: [[Transaction_ID_Wraparound]] · [[Job_Queue_In_Database]]
 
 **Kiến trúc phân tán & vận hành (nâng cao):**
 - [[Database_Replication]] → [[Read_Replica_Lag]] → [[CAP_Theorem]]
