@@ -55,3 +55,12 @@ transactions & isolation levels.
 - [[Database_Replication]] → [[Read_Replica_Lag]] → [[CAP_Theorem]]
 - [[Sharding_Partitioning]] (nền: [[Consistent_Hashing]]) · [[Table_Partitioning]] · [[NoSQL_Databases]]
 - Vận hành: [[Connection_Pooling]] · [[Cache_Invalidation]]
+
+**Kiến trúc nội tại (Database Internals — tầng sâu):**
+- Lưu trữ trên đĩa: [[Page_And_Block]] → [[Heap_And_Clustered_Index]] · [[Row_Vs_Columnar_Storage]] · [[TOAST_Large_Values]]
+- Bộ nhớ & I/O: [[Storage_Hierarchy_IO]] → [[Buffer_Pool]] → [[Checkpoint_And_Fsync]]
+- Engine ghi-tối-ưu: [[LSM_Tree]]
+- Replication nội tại: [[Replication_Internals]] · [[Sync_Async_Replication]] →
+  [[Failover_And_Split_Brain]] · [[Quorum_And_Consensus]]
+- Nhất quán phân tán: [[Two_Phase_Commit]] · [[Consistency_Models]] →
+  [[Conflict_Resolution]] · [[Clock_Skew_Distributed]] · [[Dual_Write_And_CDC]]
