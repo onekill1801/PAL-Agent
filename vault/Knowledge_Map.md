@@ -20,6 +20,7 @@ nhiều course (xem `courses:` trong frontmatter mỗi note).
 - [[Course_09_Embedded_IoT_Robotics]] — thiết bị, điều khiển phần cứng, drone
 - [[Course_10_Physical_Sciences]] — vật lý, hóa, năng lượng, lượng tử
 - [[Course_11_AI_Engineering]] — LLM apps, RAG, agents, ML, LLMOps (lộ trình nghề AI Engineer)
+- [[Course_12_Distributed_AI_Infra]] — hệ phân tán & AI infrastructure (project-first, phá trần Senior→Staff)
 
 ## Cầu nối liên-course (tri thức KHÔNG rời rạc)
 - Bộ nhớ ⇄ Concurrency: [[Shared_Mutable_State]] (C01+C02)
