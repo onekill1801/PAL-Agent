@@ -1,10 +1,12 @@
 ---
 topic: Đơn vị page/block khi DB đọc-ghi
-current_level: 'Level 2: Operation'
-mastery_score: 0.0
+current_level: 'Level 3: Anomaly Detection'
+mastery_score: 55.0
 prerequisites:
 - '[[Relational_Model]]'
-weaknesses: []
+weaknesses:
+- 'Hit ratio cao chưa chắc tốt: chưa nắm cached seq scan (toàn hit vẫn chậm vì chạm
+  rất nhiều page); và chưa nêu rõ đánh đổi của WAL (ghi 2 lần + recovery/checkpoint)'
 strengths: []
 last_evaluated: 2026-08-15
 courses:

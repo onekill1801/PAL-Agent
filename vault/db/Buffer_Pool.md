@@ -1,10 +1,12 @@
 ---
 topic: Vùng RAM cache page trong DB
 current_level: 'Level 3: Anomaly Detection'
-mastery_score: 0.0
+mastery_score: 50.0
 prerequisites:
 - '[[Page_And_Block]]'
-weaknesses: []
+weaknesses:
+- 'Kiểm chứng còn chung chung: nên gọi tên pg_stat_statements / pg_buffercache / slow
+  log để định vị query nặng + eviction, thay vì ''xem tất cả'''
 strengths: []
 last_evaluated: 2026-08-15
 courses:

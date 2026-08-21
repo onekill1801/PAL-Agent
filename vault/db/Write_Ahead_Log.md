@@ -1,10 +1,13 @@
 ---
 topic: Write-Ahead Log (WAL)
-current_level: 'Level 3: Anomaly Detection'
-mastery_score: 0.0
+current_level: 'Level 2: Operation'
+mastery_score: 30.0
 prerequisites:
 - '[[ACID_Properties]]'
-weaknesses: []
+weaknesses:
+- 'Chưa chắc: (1) quy tắc write-ahead về THỨ TỰ — WAL record phải xuống đĩa TRƯỚC
+  data page (cấm ghi page trước log); (2) tradeoff checkpoint thiếu vế lợi: dày =>
+  recovery nhanh + WAL nhỏ, đổi lại I/O dồn'
 strengths: []
 last_evaluated: 2026-08-14
 courses:
