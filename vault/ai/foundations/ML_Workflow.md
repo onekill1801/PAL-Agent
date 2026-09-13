@@ -1,12 +1,14 @@
 ---
-topic: Vòng đời ML: split, baseline, overfit, data leakage
+topic: 'Vòng đời ML: split, baseline, overfit, data leakage'
 current_level: 'Level 2: Operation'
-mastery_score: 0.0
+mastery_score: 45.0
 prerequisites:
-- '[[Machine_Learning]]'
-weaknesses: []
+- Machine_Learning
+weaknesses:
+- Nhầm PHÁT HIỆN overfitting (chia val/test) với CÁCH CHỮA (regularization, thêm dữ
+  liệu, giảm độ phức tạp, early stopping, dropout)
 strengths: []
-last_evaluated: 2026-08-17
+last_evaluated: '2026-08-17'
 courses:
 - C11
 ---

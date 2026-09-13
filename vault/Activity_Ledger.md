@@ -21,3 +21,18 @@
 - **Status:** L2: nắm redo=đã commit / undo=chưa commit (STEAL+NO-FORCE), checkpoint là mốc recovery; cần siết quy tắc write-ahead + tradeoff
 - **Challenge:** WAL: ràng buộc thứ tự ghi; xử lý A commit/B chưa commit khi crash; checkpoint tradeoff
 - **Detected Weakness:** [[Checkpoint_And_Fsync]]
+
+### 🟢 2026-08-21 | Topic: [[Write_Ahead_Log]]
+- **Status:** L3: vá xong 2 điểm yếu — quy tắc write-ahead (WAL trước page) + tradeoff checkpoint (dày => recovery nhanh + WAL nhỏ, đổi I/O dồn)
+- **Challenge:** Warm-up spaced-repetition: chiều ghi WAL-trước-page; được/mất khi tăng tần suất checkpoint
+
+### 🟢 2026-08-21 | Topic: [[Machine_Learning]]
+- **Status:** Xếp lớp L1: nắm AI⊃ML⊃DL và khái niệm supervised/unsupervised
+
+### 🟢 2026-08-21 | Topic: [[Large_Language_Model]]
+- **Status:** Xếp lớp L1: hiểu bản chất LLM = dự đoán token tiếp theo + khái niệm token
+
+### 🟢 2026-08-21 | Topic: [[ML_Workflow]]
+- **Status:** L2: nắm overfit/underfit + vai trò val vs test + vì sao chỉnh trên test làm điểm giả
+- **Challenge:** 2 câu: phân loại overfit/underfit + vì sao tune trên test cho điểm không đáng tin
+- **Detected Weakness:** [[Bias_Variance_Tradeoff]]

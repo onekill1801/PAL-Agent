@@ -1,7 +1,7 @@
 ---
 topic: Write-Ahead Log (WAL)
-current_level: 'Level 2: Operation'
-mastery_score: 30.0
+current_level: 'Level 3: Anomaly Detection'
+mastery_score: 55.0
 prerequisites:
 - '[[ACID_Properties]]'
 weaknesses:
