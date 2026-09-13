@@ -1,0 +1,22 @@
+#!/bin/sh
+# PAL-Agent — vault health gate.
+# Blocks a commit that would corrupt the knowledge graph or progress state.
+# Runs `pal graph health` only when vault notes are staged (fast on other commits).
+# Install: cp scripts/hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+#     (or: sh scripts/install-hooks.sh)
+
+if git diff --cached --name-only | grep -q '^vault/.*\.md$'; then
+    PY=$(command -v py || command -v python3 || command -v python)
+    if [ -z "$PY" ]; then
+        echo "pre-commit: python không tìm thấy — bỏ qua vault health check." >&2
+        exit 0
+    fi
+    OUT=$("$PY" -m pal_agent.cli graph health vault)
+    if [ $? -ne 0 ]; then
+        echo "✗ vault health FAILED — commit bị chặn. Chi tiết:" >&2
+        echo "$OUT" >&2
+        echo "Sửa các lỗi trên (hoặc chạy: $PY -m pal_agent.cli graph health vault) rồi commit lại." >&2
+        exit 1
+    fi
+fi
+exit 0

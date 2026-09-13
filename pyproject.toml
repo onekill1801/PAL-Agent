@@ -16,5 +16,7 @@ pal-agent = "pal_agent.cli:main"
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["pal_agent", "pal_agent.memory"]
+# Auto-discover every subpackage (knowledge, llm, mentor, verify, memory) so a
+# `pip install` ships the whole tree — the old explicit list omitted most of it.
+[tool.setuptools.packages.find]
+include = ["pal_agent*"]
