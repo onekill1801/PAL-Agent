@@ -1,7 +1,7 @@
 ---
 topic: Large Language Model (LLM)
 current_level: 'Level 1: Recognition'
-mastery_score: 0.0
+mastery_score: 30.0
 prerequisites:
 - '[[Deep_Learning]]'
 weaknesses: []

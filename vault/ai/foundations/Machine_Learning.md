@@ -1,10 +1,12 @@
 ---
 topic: Machine Learning
 current_level: 'Level 1: Recognition'
-mastery_score: 0.0
+mastery_score: 25.0
 prerequisites:
 - '[[What_Is_AI]]'
-weaknesses: []
+weaknesses:
+- Nhầm classification (phân loại = CÓ giám sát) với clustering (phân cụm = KHÔNG giám
+  sát)
 strengths: []
 last_evaluated: 2026-07-28
 courses:

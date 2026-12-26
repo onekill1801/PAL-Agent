@@ -1,11 +1,13 @@
 ---
-topic: "Energy Conversion & Efficiency"
+topic: Energy Conversion & Efficiency
 current_level: "Level 2: Operation"
-mastery_score: 0.0
+mastery_score: 0
 prerequisites: []
 weaknesses: []
 strengths: []
-courses: [C05, C10]
+courses:
+  - C05
+  - C10
 last_evaluated: 2026-07-28
 ---
 

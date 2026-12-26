@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "6610e10a40a6eb6e",
+        "id": "5686199c0322e1ee",
         "type": "tabs",
         "children": [
           {
-            "id": "16a809aa3c65dbd3",
+            "id": "4894aa313202330b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "security/SQL_Injection.md",
+                "file": "network/TLS_Handshake.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "SQL_Injection"
+              "title": "TLS_Handshake"
             }
           }
         ]
@@ -41,7 +41,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -183,44 +185,44 @@
       "bases:Create new base": false
     }
   },
-  "active": "16a809aa3c65dbd3",
+  "active": "4894aa313202330b",
   "lastOpenFiles": [
-    "app/Deadlock.md",
-    "app/Deadlock.md.tmp.3968681.53ff8dd344f6",
-    "courses/Course_10_Physical_Sciences.md.tmp.3968681.cc5349b249b7",
-    "courses/Course_09_Embedded_IoT_Robotics.md.tmp.3968681.88707ad5d7f7",
-    "science/Quantum_Computing.md",
-    "science/Quantum_Computing.md.tmp.3968681.62e6ce9da1b8",
-    "science/Quantum_Superposition.md",
-    "science/Quantum_Superposition.md.tmp.3968681.59a3f553dda7",
-    "science/Electrochemistry_Battery.md",
-    "science/Electrochemistry_Battery.md.tmp.3968681.a01d44201f15",
-    "science/Energy_Conversion.md",
-    "science/Energy_Conversion.md.tmp.3968681.1133e7655f37",
-    "science/Thermodynamics.md",
-    "science/Thermodynamics.md.tmp.3968681.8a54e0d79d54",
-    "science/Electromagnetism.md",
-    "science/Electromagnetism.md.tmp.3968681.f2e03d9772be",
-    "science/Newtonian_Mechanics.md",
-    "science/Newtonian_Mechanics.md.tmp.3968681.ea3aa21d46fd",
-    "embedded/Drone_FlightController.md",
-    "embedded/Power_Battery.md",
-    "embedded/IMU_Sensor_Fusion.md",
-    "embedded/PID_Control.md",
-    "embedded/IoT_Protocols_MQTT.md",
-    "embedded/RTOS_RealTime.md",
-    "embedded/Sensors_Actuators.md",
-    "embedded/I2C_SPI_UART.md",
-    "embedded/Microcontroller_GPIO.md",
-    "security/Prompt_Injection.md",
-    "security/Privilege_Escalation.md",
-    "security/Defense_In_Depth.md",
-    "security/Crypto_Basics.md",
-    "security/Buffer_Overflow.md",
-    "security/Auth_And_Session.md",
-    "security/XSS.md",
-    "security/SQL_Injection.md",
-    "security/Threat_Modeling.md",
+    "LRU_Cache.md",
+    "network/TLS_Handshake.md",
+    "network/HTTP1_And_KeepAlive.md",
+    "network/gRPC_Internals.md",
+    "network/DNS_And_Service_Discovery.md",
+    "Knowledge_Map.md",
+    "Career_Roadmap_Staff.md",
+    "Career_Roadmap_Staff.md.tmp.41804.7bd278d82975",
+    "courses/Course_02_Backend_Concurrency.md.tmp.41804.9195395ad638",
+    "courses/Course_01_LowLevel_Systems.md.tmp.41804.5fb19b7ad39b",
+    "courses/Course_17_Architecture_Staff_Craft.md",
+    "courses/Course_17_Architecture_Staff_Craft.md.tmp.41804.023c96a53c2b",
+    "courses/Course_16_Observability_Performance.md",
+    "courses/Course_16_Observability_Performance.md.tmp.41804.eba4d8a30678",
+    "courses/Course_15_Reliability_SRE.md",
+    "courses/Course_15_Reliability_SRE.md.tmp.41804.52d03b911399",
+    "courses/Course_14_Networking_Protocols.md",
+    "courses/Course_14_Networking_Protocols.md.tmp.41804.a3928bf1d467",
+    "architecture/Interview_And_Hiring_Design.md",
+    "architecture/Interview_And_Hiring_Design.md.tmp.41804.195217b99c73",
+    "architecture/Mentoring_At_Scale.md",
+    "architecture/Mentoring_At_Scale.md.tmp.41804.93573ec44e80",
+    "architecture/Influence_Without_Authority.md",
+    "architecture/Influence_Without_Authority.md.tmp.41804.6283733d553a",
+    "architecture/Tech_Strategy_Radar.md",
+    "architecture/RFC_Process.md",
+    "architecture/ADR_And_Design_Doc.md",
+    "architecture/Build_Vs_Buy.md",
+    "architecture/Cost_Modeling_FinOps.md",
+    "architecture/Cell_Based_Architecture.md",
+    "architecture/Multi_Tenancy.md",
+    "architecture/Saga_Pattern.md",
+    "architecture/Event_Sourcing.md",
+    "architecture/CQRS.md",
+    "architecture/Strangler_Fig_Migration.md",
+    "architecture/Data_Ownership.md",
     "Untitled.canvas"
   ]
 }

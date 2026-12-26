@@ -11,6 +11,9 @@ import os
 import sys
 
 from . import __version__
+from .knowledge.health import (cross_course_bridges, health_report,
+                               health_status, inject_bridges,
+                               render_bridges_markdown)
 from .knowledge.ingest import ingest_inbox
 from .knowledge.linter import lint_vault
 from .knowledge.synthesizer import synthesize
@@ -114,6 +117,44 @@ def _cmd_lint(args) -> int:
     return 0
 
 
+def _cmd_graph_health(args) -> int:
+    """Graph tripwire: orphans/dangling/cycles/hubs/near-duplicates. Exit 1 on any
+    regression so it runs as a test / git pre-commit hook / CI gate."""
+    vault = args.vault or default_vault()
+    try:
+        report = health_report(vault, hub_z=args.hub_z, dup_threshold=args.dup_threshold)
+    except FileNotFoundError as e:
+        print(json.dumps({"error": True, "message": str(e)}), file=sys.stderr)
+        return 1
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0 if health_status(report) else 1
+
+
+def _cmd_graph_bridges(args) -> int:
+    """Emit cross-course bridges (Markdown by default) to keep the MOC in sync
+    with the real graph instead of hand-maintaining it."""
+    vault = args.vault or default_vault()
+    if args.write:
+        try:
+            res = inject_bridges(vault)
+        except (FileNotFoundError, ValueError) as e:
+            print(json.dumps({"error": True, "message": str(e)}), file=sys.stderr)
+            return 1
+        print(json.dumps({"ok": True, **res}, ensure_ascii=False))
+        return 0
+    try:
+        bridges = cross_course_bridges(load_vault(vault))
+    except FileNotFoundError as e:
+        print(json.dumps({"error": True, "message": str(e)}), file=sys.stderr)
+        return 1
+    if args.json:
+        from dataclasses import asdict
+        print(json.dumps([asdict(b) for b in bridges], indent=2, ensure_ascii=False))
+    else:
+        print(render_bridges_markdown(bridges))
+    return 0
+
+
 def _provider(args):
     return get_provider(getattr(args, "llm", "") or None)
 
@@ -174,6 +215,16 @@ def _cmd_mentor(args) -> int:
 
 
 def main(argv=None) -> int:
+    # The vault is Vietnamese + uses symbols like ⇄ in generated Markdown; the
+    # legacy Windows console defaults to cp1252 and would crash on those. Force
+    # UTF-8 so every command is portable (see PORTABILITY.md). No-op where stdout
+    # is already UTF-8 or lacks reconfigure (very old Pythons).
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):  # pragma: no cover - platform dependent
+            pass
+
     p = argparse.ArgumentParser(prog="pal-agent",
                                 description="Adaptive AI Senior Learning Mentor")
     p.add_argument("--version", action="version", version=f"pal-agent {__version__}")
@@ -203,6 +254,20 @@ def main(argv=None) -> int:
     lt = sub.add_parser("lint", help="find orphan notes + suggest links (F2.3)")
     lt.add_argument("vault", nargs="?", default="")
     lt.set_defaults(func=_cmd_lint)
+
+    gp = sub.add_parser("graph", help="graph health tripwire + MOC bridge generation")
+    gsub = gp.add_subparsers(dest="graphcmd")
+    gh = gsub.add_parser("health", help="orphans/dangling/cycles/hubs/near-dupes (exit 1 on regression)")
+    gh.add_argument("vault", nargs="?", default="")
+    gh.add_argument("--hub-z", type=float, default=2.0, help="hub outlier threshold in stdevs (default 2.0)")
+    gh.add_argument("--dup-threshold", type=float, default=0.45, help="near-duplicate similarity cutoff (default 0.45)")
+    gh.set_defaults(func=_cmd_graph_health)
+    gb = gsub.add_parser("bridges", help="list cross-course bridges as Markdown for the MOC")
+    gb.add_argument("vault", nargs="?", default="")
+    gb.add_argument("--json", action="store_true", help="emit JSON instead of Markdown")
+    gb.add_argument("--write", action="store_true",
+                    help="ghi cầu nối vào Knowledge_Map.md giữa 2 marker auto:bridges")
+    gb.set_defaults(func=_cmd_graph_bridges)
 
     rd = sub.add_parser("read", help="synthesize a narrative for a topic (F2.2)")
     rd.add_argument("topic")

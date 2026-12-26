@@ -1,14 +1,16 @@
 ---
-topic: "Drone Flight Controller"
+topic: Drone Flight Controller
 current_level: "Level 3: Anomaly Detection"
-mastery_score: 0.0
+mastery_score: 0
 prerequisites:
   - "[[PID_Control]]"
   - "[[IMU_Sensor_Fusion]]"
   - "[[Power_Battery]]"
 weaknesses: []
 strengths: []
-courses: [C09, C10]
+courses:
+  - C09
+  - C10
 last_evaluated: 2026-07-28
 ---
 

@@ -119,6 +119,40 @@ pal-agent mentor ~/Vault Golang_Basics --answer "..." --fail --llm claude      #
 Kết quả trả về JSON gồm: `challenge` (bài tập), `verdict` (kết quả chấm),
 `status` (`promoted` / `needs_work` / `awaiting_evaluation`), và `socratic` (khi sai).
 
+### 4.1 Gia sư Socratic trong Claude Code (skill `socratic-tutor`)
+
+Repo có sẵn skill `.claude/skills/socratic-tutor/` (lấy nguyên bản từ
+[janestreet/agent_skills](https://github.com/janestreet/agent_skills), MIT).
+Mở Claude Code tại thư mục repo rồi nói:
+
+```text
+teach me Lost Update trong PostgreSQL   # hoặc: quiz me / drill me / help me master ...
+```
+
+Skill sẽ: chẩn đoán 3–5 câu → bản đồ kỹ năng mức 0–5 → hỏi **từng câu một** →
+ôn lại ngắt quãng → bài kiểm tra cuối. Lệnh trong phiên: `show progress`,
+`harder` / `easier`, `just tell me`, `save state`, `resume from: <khối state>`.
+
+**Lưu ý:** tiến độ của skill chỉ nằm trong cuộc chat. Muốn giữ lại thì ghi vào vault
+bằng `pal-agent record` (mục 3.5) sau phiên học — vault vẫn là nguồn sự thật duy nhất.
+Thang 0–5 của skill **khác** thang Level 1–4 của PAL-Agent; tự quy đổi khi ghi.
+
+### 4.2 Gia sư gắn với vault (skill `pal-tutor`) — nên dùng
+
+Cùng cách dạy như 4.1 nhưng **bắt đầu và kết thúc ở vault**:
+
+```text
+dạy tôi Lost_Update      # hoặc: kiểm tra tôi / ôn / pal-tutor <tên note>
+```
+
+1. Đọc frontmatter của note (`current_level`, `mastery_score`, `weaknesses`) và các
+   mốc cũ trong `Activity_Ledger.md` → điểm yếu cũ được hỏi trước.
+2. Chẩn đoán → bản đồ kỹ năng 0–5 → hỏi từng câu; bài code chấm bằng `verify`/`codecheck`.
+3. Cuối phiên (hoặc khi nói `lưu`): `mastery_score` = trung bình mức kỹ năng / 5 × 100;
+   chỉ lên **đúng 1** Level khi mọi kỹ năng ≥ 4 và trả lời đúng câu hỏi ở Level kế tiếp;
+   không bao giờ hạ Level. Hỏi xác nhận rồi ghi bằng `pal-agent record`, chạy
+   `pal-agent graph health`. Không tự commit.
+
 ---
 
 ## 5. Ví dụ end-to-end
